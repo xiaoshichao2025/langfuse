@@ -17,6 +17,7 @@ import {
   DialogTrigger,
 } from "@/src/components/ui/dialog";
 import { useLangfuseCloudRegion } from "@/src/features/organizations/hooks";
+import { useTranslation } from "react-i18next";
 
 const regions =
   env.NEXT_PUBLIC_LANGFUSE_CLOUD_REGION === "STAGING"
@@ -81,6 +82,7 @@ export function CloudRegionSwitch({
 }: {
   isSignUpPage?: boolean;
 }) {
+  const { t } = useTranslation("common");
   const capture = usePostHogClientCapture();
   const { isLangfuseCloud, region: cloudRegion } = useLangfuseCloudRegion();
 
@@ -93,7 +95,7 @@ export function CloudRegionSwitch({
       <div className="flex w-full flex-col gap-2">
         <div>
           <span className="text-sm leading-none font-medium">
-            Data Region
+            {t("auth.dataRegion")}
             <DataRegionInfo />
           </span>
           {isSignUpPage && cloudRegion === "HIPAA" ? (
@@ -155,16 +157,18 @@ export function CloudRegionSwitch({
   );
 }
 
-const DataRegionInfo = () => (
-  <Dialog>
+const DataRegionInfo = () => {
+  const { t } = useTranslation("common");
+  return (
+    <Dialog>
     <DialogTrigger asChild>
       <a
         href="#"
         className="text-primary-accent hover:text-hover-primary-accent ml-1 text-xs"
-        title="What is this?"
+        title={t("auth.whatIsThis")}
         tabIndex={-1}
       >
-        (what is this?)
+        ({t("auth.whatIsThis")})
       </a>
     </DialogTrigger>
     <DialogContent>
@@ -216,4 +220,5 @@ const DataRegionInfo = () => (
       </DialogBody>
     </DialogContent>
   </Dialog>
-);
+  );
+};

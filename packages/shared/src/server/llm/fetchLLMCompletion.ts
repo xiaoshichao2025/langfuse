@@ -244,6 +244,11 @@ export async function fetchLLMCompletion(
   // Common proxy configuration for all adapters
   const proxyUrl = env.HTTPS_PROXY;
   const proxyDispatcher = proxyUrl ? new ProxyAgent(proxyUrl) : undefined;
+  // Langchain depends on a different undici type version in some environments.
+  // Keep runtime behavior unchanged and bridge the type mismatch safely.
+  const proxyFetchOptions = proxyDispatcher
+    ? ({ dispatcher: proxyDispatcher as unknown } as Record<string, unknown>)
+    : undefined;
   const timeoutMs = env.LANGFUSE_FETCH_LLM_COMPLETION_TIMEOUT_MS;
 
   let chatModel:
@@ -270,8 +275,8 @@ export async function fetchLLMCompletion(
         maxRetries,
         defaultHeaders: extraHeaders,
         timeout: timeoutMs,
-        ...(proxyDispatcher && {
-          fetchOptions: { dispatcher: proxyDispatcher },
+        ...(proxyFetchOptions && {
+          fetchOptions: proxyFetchOptions,
         }),
       },
       temperature: modelParams.temperature,
@@ -323,8 +328,8 @@ export async function fetchLLMCompletion(
         baseURL: processedBaseURL,
         timeout: timeoutMs,
         defaultHeaders: extraHeaders,
-        ...(proxyDispatcher && {
-          fetchOptions: { dispatcher: proxyDispatcher },
+        ...(proxyFetchOptions && {
+          fetchOptions: proxyFetchOptions,
         }),
       },
       modelKwargs: modelParams.providerOptions,
@@ -345,8 +350,8 @@ export async function fetchLLMCompletion(
       configuration: {
         timeout: timeoutMs,
         defaultHeaders: extraHeaders,
-        ...(proxyDispatcher && {
-          fetchOptions: { dispatcher: proxyDispatcher },
+        ...(proxyFetchOptions && {
+          fetchOptions: proxyFetchOptions,
         }),
       },
       modelKwargs: modelParams.providerOptions,

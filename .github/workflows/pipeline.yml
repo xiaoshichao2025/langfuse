@@ -75,6 +75,8 @@ jobs:
           cp .env.dev.example .env
       - name: lint web
         run: pnpm run lint
+      - name: i18n key and placeholder checks
+        run: pnpm run i18n:check:all
 
   prettier-check:
     runs-on: blacksmith-4vcpu-ubuntu-2404

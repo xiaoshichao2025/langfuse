@@ -1,0 +1,219 @@
+{
+  "actions": {
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "create": "创建",
+    "search": "搜索",
+    "filter": "筛选",
+    "export": "导出",
+    "import": "导入",
+    "copy": "复制",
+    "close": "关闭",
+    "back": "返回",
+    "next": "下一步",
+    "submit": "提交",
+    "confirm": "确认",
+    "retry": "重试",
+    "refresh": "刷新",
+    "download": "下载",
+    "upload": "上传",
+    "view": "查看",
+    "add": "添加",
+    "remove": "移除",
+    "apply": "应用",
+    "reset": "重置",
+    "done": "完成",
+    "continue": "继续"
+  },
+  "status": {
+    "loading": "加载中…",
+    "success": "成功",
+    "error": "错误",
+    "warning": "警告",
+    "info": "提示",
+    "saved": "已保存",
+    "noData": "暂无数据",
+    "processing": "处理中…"
+  },
+  "auth": {
+    "signIn": "登录",
+    "signOut": "退出登录",
+    "signUp": "注册",
+    "signInToAccount": "登录你的账号",
+    "createAccount": "创建新账号",
+    "noCreditCard": "无需信用卡。",
+    "email": "邮箱",
+    "password": "密码",
+    "dataRegion": "数据区域",
+    "whatIsThis": "这是什么？",
+    "signInTroubleshootingHint": "如果你在登录时遇到问题，请强制刷新此页面（CMD + SHIFT + R）或清理浏览器缓存。",
+    "contactUs": "联系我们",
+    "noAccountYet": "还没有账号？"
+  },
+  "nav": {
+    "home": "首页",
+    "settings": "设置",
+    "documentation": "文档",
+    "support": "支持",
+    "feedback": "反馈"
+  },
+  "time": {
+    "today": "今天",
+    "yesterday": "昨天",
+    "last7Days": "最近 7 天",
+    "last30Days": "最近 30 天",
+    "customRange": "自定义范围"
+  },
+  "pagination": {
+    "rowsPerPage": "每页行数",
+    "of": "共",
+    "page": "第"
+  },
+  "language": {
+    "label": "语言",
+    "en": "英文",
+    "zh": "中文"
+  },
+  "settings": {
+    "selectPage": "选择页面",
+    "dangerZone": "危险操作"
+  },
+  "userMenu": {
+    "accountSettings": "账号设置",
+    "theme": "主题"
+  },
+  "commandMenu": {
+    "mainNavigation": "主导航",
+    "projects": "项目",
+    "dashboards": "仪表盘",
+    "projectSettings": "项目设置",
+    "organizationSettings": "组织设置",
+    "searchPlaceholder": "输入命令或搜索...",
+    "noResults": "未找到结果。"
+  },
+  "sidebar": {
+    "goTo": "前往...",
+    "organizations": "组织",
+    "bookACall": "预约通话",
+    "support": "支持",
+    "fastPreview": "快速（预览）",
+    "toggleFastPreview": "切换快速（预览）",
+    "fastPreviewDescription": "获得更高性能的 Langfuse 体验。将 SDK 升级到最新主版本以获得实时数据。这是个人设置。"
+  },
+  "organizationOverview": {
+    "organizations": "组织",
+    "organization": "组织",
+    "demoOrganization": "演示组织",
+    "demoOrg": "演示组织",
+    "helpDescription": "组织可帮助你管理项目访问权限。每个组织可以包含多个项目和不同角色的团队成员。",
+    "searchProjects": "搜索项目",
+    "newOrganization": "新建组织",
+    "newProject": "新建项目",
+    "goToProject": "进入项目",
+    "projectBeingDeleted": "项目正在删除中",
+    "tryLangfuseDemo": "体验 Langfuse 演示",
+    "demoDescription": "我们构建了一个基于 Langfuse 文档回答问题的问答机器人。与它互动即可在 Langfuse 中看到追踪。",
+    "viewDemoProject": "查看演示项目",
+    "getStarted": "开始使用",
+    "getStartedCreateOrg": "创建一个组织即可开始使用。或者让你的组织管理员邀请你。",
+    "getStartedNeedInvite": "你需要被邀请加入某个组织后才能开始使用 Langfuse。",
+    "docs": "文档",
+    "askAi": "问 AI"
+  },
+  "organizationSetup": {
+    "setup": "设置",
+    "setupDescription": "创建一个新组织，用于管理你的项目和团队。",
+    "step1": "1. 创建组织",
+    "step2": "2. 邀请成员",
+    "step3": "3. 创建项目",
+    "newOrganization": "新建组织",
+    "newOrganizationDescription": "组织用于管理你的项目和团队。",
+    "organizationMembers": "组织成员",
+    "inviteMembersDescription": "邀请成员加入你的组织以协作项目。你之后也可以随时添加更多成员。",
+    "newProject": "新建项目",
+    "newProjectDescription": "项目用于分组管理 traces、datasets、evals 和 prompts。多个环境建议在同一项目内通过标签区分。",
+    "form": {
+      "organizationName": "组织名称",
+      "organizationNamePlaceholder": "my-org",
+      "type": "类型",
+      "typeDescription": "以下哪个选项最符合你的组织？",
+      "pleaseChoose": "请选择",
+      "sizeLabel": "{{type}} 规模",
+      "sizeDescription": "你的{{type}}大约有多少人？",
+      "typeOptions": {
+        "personal": "个人",
+        "educational": "教育机构",
+        "company": "公司",
+        "startup": "初创公司",
+        "agency": "代理机构"
+      }
+    }
+  },
+  "organizationSettings": {
+    "title": "组织设置",
+    "general": "常规",
+    "members": "成员",
+    "billing": "账单",
+    "projects": "项目",
+    "apiKeys": "API 密钥",
+    "auditLogs": "审计日志",
+    "organizationName": "组织名称",
+    "organizationMembers": "组织成员",
+    "debugInformation": "调试信息",
+    "metadata": "元数据",
+    "currentName": "你的组织当前名称为 \"<b>{{name}}</b>\"。",
+    "renamePreview": "你的组织将从 \"{{currentName}}\" 重命名为 \"<b>{{nextName}}</b>\"。",
+    "noAccess": "无权限",
+    "deleteOrganizationTitle": "删除此组织",
+    "deleteOrganizationDescription": "删除组织后将无法恢复。请谨慎操作。"
+  },
+  "supportDrawer": {
+    "title": "支持",
+    "emailEngineer": "联系工程师",
+    "intro": {
+      "askAiTitle": "问 AI",
+      "askAiDescription": "快速获得有帮助的答案。我们的 AI 熟悉文档、示例和最佳实践，帮助你更快解决问题。",
+      "chatWithAi": "与 AI 对话",
+      "docsTitle": "文档",
+      "docsDescription": "查看指南、概念和 API 参考，按清晰步骤与示例快速上手。",
+      "viewDocumentation": "查看文档",
+      "custom": {
+        "supportTitle": "支持",
+        "supportDescription": "如果 Ask AI 和文档仍未解决问题，请联系支持团队。",
+        "openSupport": "打开支持页面",
+        "submitFeedback": "提交反馈",
+        "featureRequest": "功能建议",
+        "reportBug": "报告问题"
+      },
+      "inApp": {
+        "emailSupportEngineerTitle": "给支持工程师发邮件",
+        "emailSupportEngineerDescription": "如果 Ask AI 和文档仍未解决问题，我们的支持工程师会帮助你解除阻塞。",
+        "emailSupportEngineerCta": "给支持工程师发邮件"
+      },
+      "community": {
+        "communitySupportTitle": "社区支持",
+        "communitySupportDescription": "如果 Ask AI 和文档仍未解决问题，可在社区中获取帮助并分享反馈。",
+        "getHelp": "获取帮助 ↗",
+        "featureRequest": "功能建议 ↗",
+        "reportBug": "报告问题 ↗"
+      },
+      "resources": {
+        "title": "社区与资源",
+        "description": "加入讨论并与 Langfuse 社区保持连接。",
+        "communityHours": "社区开放时段 ↗",
+        "statusPage": "状态页 ↗"
+      }
+    }
+  },
+  "auto": {
+    "pages_auth_sign_in": {
+      "placeholder_jsdoe_example_com": "jsdoe@example.com"
+    },
+    "pages_auth_sign_up": {
+      "placeholder_jane_doe": "Jane Doe",
+      "placeholder_jsdoe_example_com": "jsdoe@example.com"
+    }
+  }
+}

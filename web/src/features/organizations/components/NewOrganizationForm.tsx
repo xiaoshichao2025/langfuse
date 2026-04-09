@@ -26,12 +26,14 @@ import { organizationFormSchema } from "@/src/features/organizations/utils/organ
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { SurveyName } from "@prisma/client";
 import { useLangfuseCloudRegion } from "@/src/features/organizations/hooks";
+import { useTranslation } from "react-i18next";
 
 export const NewOrganizationForm = ({
   onSuccess,
 }: {
   onSuccess: (orgId: string) => void;
 }) => {
+  const { t } = useTranslation("common");
   const { update: updateSession } = useSession();
 
   const form = useForm({
@@ -112,10 +114,10 @@ export const NewOrganizationForm = ({
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Organization name</FormLabel>
+              <FormLabel>{t("organizationSetup.form.organizationName")}</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="my-org"
+                  placeholder={t("organizationSetup.form.organizationNamePlaceholder")}
                   {...field}
                   data-testid="new-org-name-input"
                 />
@@ -131,22 +133,34 @@ export const NewOrganizationForm = ({
               name="type"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Type</FormLabel>
+                  <FormLabel>{t("organizationSetup.form.type")}</FormLabel>
                   <FormDescription>
-                    What would best describe your organization?
+                    {t("organizationSetup.form.typeDescription")}
                   </FormDescription>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger ref={field.ref}>
-                        <SelectValue placeholder="Please choose" />
+                        <SelectValue
+                          placeholder={t("organizationSetup.form.pleaseChoose")}
+                        />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="Personal">Personal</SelectItem>
-                      <SelectItem value="Educational">Educational</SelectItem>
-                      <SelectItem value="Company">Company</SelectItem>
-                      <SelectItem value="Startup">Startup</SelectItem>
-                      <SelectItem value="Agency">Agency</SelectItem>
+                      <SelectItem value="Personal">
+                        {t("organizationSetup.form.typeOptions.personal")}
+                      </SelectItem>
+                      <SelectItem value="Educational">
+                        {t("organizationSetup.form.typeOptions.educational")}
+                      </SelectItem>
+                      <SelectItem value="Company">
+                        {t("organizationSetup.form.typeOptions.company")}
+                      </SelectItem>
+                      <SelectItem value="Startup">
+                        {t("organizationSetup.form.typeOptions.startup")}
+                      </SelectItem>
+                      <SelectItem value="Agency">
+                        {t("organizationSetup.form.typeOptions.agency")}
+                      </SelectItem>
                       <SelectItem value="N/A">N/A</SelectItem>
                     </SelectContent>
                   </Select>
@@ -160,14 +174,20 @@ export const NewOrganizationForm = ({
                 name="size"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{watchedType} size</FormLabel>
+                    <FormLabel>
+                      {t("organizationSetup.form.sizeLabel", { type: watchedType })}
+                    </FormLabel>
                     <FormDescription>
-                      How many people are in your {watchedType}?
+                      {t("organizationSetup.form.sizeDescription", {
+                        type: watchedType,
+                      })}
                     </FormDescription>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger ref={field.ref}>
-                          <SelectValue placeholder="Please choose" />
+                          <SelectValue
+                            placeholder={t("organizationSetup.form.pleaseChoose")}
+                          />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -188,7 +208,7 @@ export const NewOrganizationForm = ({
           </>
         )}
         <Button type="submit" loading={createOrgMutation.isPending}>
-          Create
+          {t("actions.create")}
         </Button>
       </form>
     </Form>

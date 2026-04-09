@@ -31,6 +31,7 @@ import { useRouter } from "next/router";
 import { getSafeRedirectPath } from "@/src/utils/redirect";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import useLocalStorage from "@/src/components/useLocalStorage";
+import { useTranslation } from "react-i18next";
 
 // Use the same getServerSideProps function as src/pages/auth/sign-in.tsx
 export { getServerSideProps } from "@/src/pages/auth/sign-in";
@@ -41,6 +42,7 @@ export default function SignIn({
   authProviders,
   runningOnHuggingFaceSpaces,
 }: PageProps) {
+  const { t } = useTranslation("common");
   useHuggingFaceRedirect(runningOnHuggingFaceSpaces);
   const { isLangfuseCloud, region } = useLangfuseCloudRegion();
   const router = useRouter();
@@ -200,12 +202,12 @@ export default function SignIn({
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
           <LangfuseIcon className="mx-auto" />
           <h2 className="text-primary mt-4 text-center text-2xl leading-9 font-bold tracking-tight">
-            Create new account
+            {t("auth.createAccount")}
           </h2>
         </div>
         {isLangfuseCloud ? (
           <div className="text-center sm:mx-auto sm:w-full sm:max-w-[480px]">
-            No credit card required.
+            {t("auth.noCreditCard")}
           </div>
         ) : null}
 
@@ -232,7 +234,7 @@ export default function SignIn({
                     <FormItem>
                       <FormLabel>Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Jane Doe" {...field} />
+                        <Input placeholder={t("auto.pages_auth_sign_up.placeholder_jane_doe")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -244,10 +246,10 @@ export default function SignIn({
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                      <FormLabel>{t("auth.email")}</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="jsdoe@example.com"
+                        placeholder={t("auto.pages_auth_sign_up.placeholder_jsdoe_example_com")}
                         allowPasswordManager
                         autoComplete="email"
                         {...field}
@@ -263,7 +265,7 @@ export default function SignIn({
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Password</FormLabel>
+                      <FormLabel>{t("auth.password")}</FormLabel>
                       <FormControl>
                         <PasswordInput {...field} />
                       </FormControl>
@@ -287,7 +289,7 @@ export default function SignIn({
                 }
                 data-testid="submit-email-password-sign-up-form"
               >
-                {showPasswordStep ? "Sign up" : "Continue"}
+                {showPasswordStep ? t("auth.signUp") : t("actions.continue")}
               </Button>
               {formError ? (
                 <div className="text-destructive text-center text-sm font-medium">
@@ -308,7 +310,7 @@ export default function SignIn({
               href={`/auth/sign-in${router.asPath.includes("?") ? router.asPath.substring(router.asPath.indexOf("?")) : ""}`}
               className="text-primary-accent hover:text-hover-primary-accent leading-6 font-semibold"
             >
-              Sign in
+              {t("auth.signIn")}
             </Link>
           </p>
         </div>

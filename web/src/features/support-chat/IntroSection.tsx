@@ -19,6 +19,7 @@ import { isCloudPlan } from "@langfuse/shared";
 import { useUiCustomization } from "@/src/ee/features/ui-customization/useUiCustomization";
 import { useLangfuseCloudRegion } from "@/src/features/organizations/hooks";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
+import { useTranslation } from "react-i18next";
 
 type SupportType = "in-app-support" | "custom" | "community";
 
@@ -28,6 +29,7 @@ export function IntroSection({
   onStartForm: () => void;
   displayDensity?: "default" | "compact";
 }) {
+  const { t } = useTranslation("common");
   const uiCustomization = useUiCustomization();
   const { isLangfuseCloud } = useLangfuseCloudRegion();
   const capture = usePostHogClientCapture();
@@ -59,11 +61,10 @@ export function IntroSection({
     <div className="mt-1 flex flex-col gap-6">
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2 text-base font-semibold">
-          <Sparkles className="h-4 w-4" /> Ask AI
+          <Sparkles className="h-4 w-4" /> {t("supportDrawer.intro.askAiTitle")}
         </div>
         <p className="text-muted-foreground mt-1 text-sm">
-          Get instant, helpful answers. Our AI knows the docs, examples, and
-          best practices to guide you fast.
+          {t("supportDrawer.intro.askAiDescription")}
         </p>
 
         <RainbowButton asChild>
@@ -72,7 +73,7 @@ export function IntroSection({
             target="_blank"
             rel="noopener"
           >
-            Chat with AI
+            {t("supportDrawer.intro.chatWithAi")}
           </a>
         </RainbowButton>
       </div>
@@ -81,11 +82,10 @@ export function IntroSection({
 
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2 text-base font-semibold">
-          <LibraryBig className="h-4 w-4" /> Docs
+          <LibraryBig className="h-4 w-4" /> {t("supportDrawer.intro.docsTitle")}
         </div>
         <p className="text-muted-foreground text-sm">
-          Dive into guides, concepts, and API reference — clear steps and
-          examples to move quickly.
+          {t("supportDrawer.intro.docsDescription")}
         </p>
 
         <Button asChild variant="outline">
@@ -96,7 +96,7 @@ export function IntroSection({
             target="_blank"
             rel="noopener"
           >
-            View documentation
+            {t("supportDrawer.intro.viewDocumentation")}
           </a>
         </Button>
       </div>
@@ -107,11 +107,11 @@ export function IntroSection({
         <>
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2 text-base font-semibold">
-              <LifeBuoy className="h-4 w-4" /> Support
+              <LifeBuoy className="h-4 w-4" />{" "}
+              {t("supportDrawer.intro.custom.supportTitle")}
             </div>
             <p className="text-muted-foreground text-sm">
-              Ask AI & Docs did not unblock you? Get in touch with the support
-              team.
+              {t("supportDrawer.intro.custom.supportDescription")}
             </p>
             <Button variant="outline" asChild>
               <a
@@ -119,7 +119,7 @@ export function IntroSection({
                 target="_blank"
                 rel="noopener"
               >
-                Open Support
+                {t("supportDrawer.intro.custom.openSupport")}
               </a>
             </Button>
             {uiCustomization?.feedbackHref && (
@@ -129,7 +129,7 @@ export function IntroSection({
                   target="_blank"
                   rel="noopener"
                 >
-                  Submit Feedback
+                  {t("supportDrawer.intro.custom.submitFeedback")}
                 </a>
               </Button>
             )}
@@ -141,7 +141,7 @@ export function IntroSection({
                     target="_blank"
                     rel="noopener"
                   >
-                    Feature request
+                    {t("supportDrawer.intro.custom.featureRequest")}
                   </a>
                 </Button>
                 <Button variant="outline" asChild>
@@ -150,7 +150,7 @@ export function IntroSection({
                     target="_blank"
                     rel="noopener"
                   >
-                    Report a bug
+                    {t("supportDrawer.intro.custom.reportBug")}
                   </a>
                 </Button>
               </>
@@ -165,14 +165,14 @@ export function IntroSection({
         <>
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2 text-base font-semibold">
-              <LifeBuoy className="h-4 w-4" /> Email a Support Engineer
+              <LifeBuoy className="h-4 w-4" />{" "}
+              {t("supportDrawer.intro.inApp.emailSupportEngineerTitle")}
             </div>
             <p className="text-muted-foreground text-sm">
-              Ask AI & Docs did not unblock you? One of our support engineers
-              will help you get unblocked.
+              {t("supportDrawer.intro.inApp.emailSupportEngineerDescription")}
             </p>
             <Button variant="outline" onClick={onStartForm}>
-              Email a Support Engineer
+              {t("supportDrawer.intro.inApp.emailSupportEngineerCta")}
             </Button>
           </div>
 
@@ -184,11 +184,11 @@ export function IntroSection({
         <>
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2 text-base font-semibold">
-              <LifeBuoy className="h-4 w-4" /> Community Support
+              <LifeBuoy className="h-4 w-4" />{" "}
+              {t("supportDrawer.intro.community.communitySupportTitle")}
             </div>
             <p className="text-muted-foreground text-sm">
-              Ask AI & Docs did not unblock you? Get help from and share
-              feedback with the community.
+              {t("supportDrawer.intro.community.communitySupportDescription")}
             </p>
             <Button variant="outline" asChild>
               <a
@@ -196,7 +196,8 @@ export function IntroSection({
                 target="_blank"
                 rel="noopener"
               >
-                <Github className="mr-2 h-4 w-4" /> Get Help ↗
+                <Github className="mr-2 h-4 w-4" />{" "}
+                {t("supportDrawer.intro.community.getHelp")}
               </a>
             </Button>
             <Button variant="outline" asChild>
@@ -205,7 +206,8 @@ export function IntroSection({
                 target="_blank"
                 rel="noopener"
               >
-                <Lightbulb className="mr-2 h-4 w-4" /> Feature request ↗
+                <Lightbulb className="mr-2 h-4 w-4" />{" "}
+                {t("supportDrawer.intro.community.featureRequest")}
               </a>
             </Button>
             <Button variant="outline" asChild>
@@ -214,7 +216,8 @@ export function IntroSection({
                 target="_blank"
                 rel="noopener"
               >
-                <Bug className="mr-2 h-4 w-4" /> Report a bug ↗
+                <Bug className="mr-2 h-4 w-4" />{" "}
+                {t("supportDrawer.intro.community.reportBug")}
               </a>
             </Button>
           </div>
@@ -226,10 +229,11 @@ export function IntroSection({
       {supportType !== "custom" && (
         <div>
           <div className="flex items-center gap-2 text-base font-semibold">
-            <Github className="h-4 w-4" /> Community & Resources
+            <Github className="h-4 w-4" />{" "}
+            {t("supportDrawer.intro.resources.title")}
           </div>
           <p className="text-muted-foreground mt-1 text-sm">
-            Join the conversation and connect with the Langfuse community.
+            {t("supportDrawer.intro.resources.description")}
           </p>
           <div className="mt-3 grid grid-cols-1 gap-2">
             <Button asChild variant="ghost" className="justify-start px-1.5">
@@ -259,7 +263,8 @@ export function IntroSection({
                 className="flex items-center"
                 onClick={() => capture("support_chat:community_hours_click")}
               >
-                <Calendar className="mr-2 h-4 w-4" /> Community Hours ↗
+                <Calendar className="mr-2 h-4 w-4" />{" "}
+                {t("supportDrawer.intro.resources.communityHours")}
               </a>
             </Button>
 
@@ -271,7 +276,8 @@ export function IntroSection({
                   rel="noopener"
                   className="flex items-center"
                 >
-                  <Radio className="mr-2 h-4 w-4" /> Status Page ↗
+                  <Radio className="mr-2 h-4 w-4" />{" "}
+                  {t("supportDrawer.intro.resources.statusPage")}
                 </a>
               </Button>
             )}

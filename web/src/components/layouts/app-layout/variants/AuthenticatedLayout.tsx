@@ -16,6 +16,7 @@ import type { Session } from "next-auth";
 import type { NavigationItem } from "@/src/components/layouts/utilities/routes";
 import type { RouteGroup } from "@/src/components/layouts/routes";
 import dynamic from "next/dynamic";
+import { useTranslation } from "react-i18next";
 
 const CommandMenu = dynamic(
   () =>
@@ -100,6 +101,7 @@ export function AuthenticatedLayout({
   metadata,
   onSignOut,
 }: AuthenticatedLayoutProps) {
+  const { t, i18n } = useTranslation("common");
   // Safe assertion: AuthenticatedLayout is only rendered after auth checks pass
   // in AppLayout, which guarantees session.user exists at this point
   const user = session.user;
@@ -107,6 +109,9 @@ export function AuthenticatedLayout({
     // This should never happen due to guards in AppLayout, but TypeScript needs this
     return null;
   }
+
+  const isZh =
+    i18n.resolvedLanguage === "zh" || i18n.language.startsWith("zh");
 
   // User navigation items for sidebar dropdown
   const userNavProps = {
@@ -116,9 +121,15 @@ export function AuthenticatedLayout({
       avatar: user.image ?? "",
     },
     items: [
-      { name: "Account Settings", href: "/account/settings" },
-      { name: "Theme", onClick: () => {}, content: <ThemeToggle /> },
-      { name: "Sign out", onClick: onSignOut },
+      { name: t("userMenu.accountSettings"), href: "/account/settings" },
+      { name: t("userMenu.theme"), onClick: () => {}, content: <ThemeToggle /> },
+      {
+        name: `${t("language.label")}: ${isZh ? t("language.en") : t("language.zh")}`,
+        onClick: () => {
+          void i18n.changeLanguage(isZh ? "en" : "zh");
+        },
+      },
+      { name: t("auth.signOut"), onClick: onSignOut },
     ],
   };
 

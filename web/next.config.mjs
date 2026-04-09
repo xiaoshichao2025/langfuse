@@ -66,7 +66,8 @@ const nextConfig = {
   basePath: env.NEXT_PUBLIC_BASE_PATH,
   turbopack: {
     resolveAlias: {
-      "@langfuse/shared": "./packages/shared/src",
+      // Use package root so imports resolve via @langfuse/shared package exports (dist/*)
+      "@langfuse/shared": "../packages/shared",
     },
   },
   logging: {

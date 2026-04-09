@@ -1,0 +1,219 @@
+{
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "export": "Export",
+    "import": "Import",
+    "copy": "Copy",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "confirm": "Confirm",
+    "retry": "Retry",
+    "refresh": "Refresh",
+    "download": "Download",
+    "upload": "Upload",
+    "view": "View",
+    "add": "Add",
+    "remove": "Remove",
+    "apply": "Apply",
+    "reset": "Reset",
+    "done": "Done",
+    "continue": "Continue"
+  },
+  "status": {
+    "loading": "Loading…",
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Information",
+    "saved": "Saved",
+    "noData": "No data",
+    "processing": "Processing…"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signUp": "Sign up",
+    "signInToAccount": "Sign in to your account",
+    "createAccount": "Create new account",
+    "noCreditCard": "No credit card required.",
+    "email": "Email",
+    "password": "Password",
+    "dataRegion": "Data Region",
+    "whatIsThis": "what is this?",
+    "signInTroubleshootingHint": "If you are experiencing issues signing in, please force refresh this page (CMD + SHIFT + R) or clear your browser cache.",
+    "contactUs": "contact us",
+    "noAccountYet": "No account yet?"
+  },
+  "nav": {
+    "home": "Home",
+    "settings": "Settings",
+    "documentation": "Documentation",
+    "support": "Support",
+    "feedback": "Feedback"
+  },
+  "time": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "last7Days": "Last 7 days",
+    "last30Days": "Last 30 days",
+    "customRange": "Custom range"
+  },
+  "pagination": {
+    "rowsPerPage": "Rows per page",
+    "of": "of",
+    "page": "Page"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "zh": "Chinese"
+  },
+  "settings": {
+    "selectPage": "Select a page",
+    "dangerZone": "Danger Zone"
+  },
+  "userMenu": {
+    "accountSettings": "Account Settings",
+    "theme": "Theme"
+  },
+  "commandMenu": {
+    "mainNavigation": "Main Navigation",
+    "projects": "Projects",
+    "dashboards": "Dashboards",
+    "projectSettings": "Project Settings",
+    "organizationSettings": "Organization Settings",
+    "searchPlaceholder": "Type a command or search...",
+    "noResults": "No results found."
+  },
+  "sidebar": {
+    "goTo": "Go to...",
+    "organizations": "Organizations",
+    "bookACall": "Book a call",
+    "support": "Support",
+    "fastPreview": "Fast (Preview)",
+    "toggleFastPreview": "Toggle Fast (Preview)",
+    "fastPreviewDescription": "Get a more performant Langfuse experience. Upgrade SDKs to the latest major for real-time data. This is a personal setting."
+  },
+  "organizationOverview": {
+    "organizations": "Organizations",
+    "organization": "Organization",
+    "demoOrganization": "Demo Organization",
+    "demoOrg": "Demo Org",
+    "helpDescription": "Organizations help you manage access to projects. Each organization can have multiple projects and team members with different roles.",
+    "searchProjects": "Search projects",
+    "newOrganization": "New Organization",
+    "newProject": "New project",
+    "goToProject": "Go to project",
+    "projectBeingDeleted": "Project is being deleted",
+    "tryLangfuseDemo": "Try Langfuse Demo",
+    "demoDescription": "We have built a Q&A chatbot that answers questions based on the Langfuse Docs. Interact with it to see traces in Langfuse.",
+    "viewDemoProject": "View Demo Project",
+    "getStarted": "Get Started",
+    "getStartedCreateOrg": "Create an organization to get started. Alternatively, ask your organization admin to invite you.",
+    "getStartedNeedInvite": "You need to get invited to an organization to get started with Langfuse.",
+    "docs": "Docs",
+    "askAi": "Ask AI"
+  },
+  "organizationSetup": {
+    "setup": "Setup",
+    "setupDescription": "Create a new organization. This will be used to manage your projects and teams.",
+    "step1": "1. Create Organization",
+    "step2": "2. Invite Members",
+    "step3": "3. Create Project",
+    "newOrganization": "New Organization",
+    "newOrganizationDescription": "Organizations are used to manage your projects and teams.",
+    "organizationMembers": "Organization Members",
+    "inviteMembersDescription": "Invite members to your organization to collaborate on projects. You can always add more members later.",
+    "newProject": "New Project",
+    "newProjectDescription": "Projects are used to group traces, datasets, evals and prompts. Multiple environments are best separated via tags within a project.",
+    "form": {
+      "organizationName": "Organization name",
+      "organizationNamePlaceholder": "my-org",
+      "type": "Type",
+      "typeDescription": "What would best describe your organization?",
+      "pleaseChoose": "Please choose",
+      "sizeLabel": "{{type}} size",
+      "sizeDescription": "How many people are in your {{type}}?",
+      "typeOptions": {
+        "personal": "Personal",
+        "educational": "Educational",
+        "company": "Company",
+        "startup": "Startup",
+        "agency": "Agency"
+      }
+    }
+  },
+  "organizationSettings": {
+    "title": "Organization Settings",
+    "general": "General",
+    "members": "Members",
+    "billing": "Billing",
+    "projects": "Projects",
+    "apiKeys": "API Keys",
+    "auditLogs": "Audit Logs",
+    "organizationName": "Organization Name",
+    "organizationMembers": "Organization Members",
+    "debugInformation": "Debug Information",
+    "metadata": "Metadata",
+    "currentName": "Your Organization is currently named \"<b>{{name}}</b>\".",
+    "renamePreview": "Your Organization will be renamed from \"{{currentName}}\" to \"<b>{{nextName}}</b>\".",
+    "noAccess": "No access",
+    "deleteOrganizationTitle": "Delete this organization",
+    "deleteOrganizationDescription": "Once you delete an organization, there is no going back. Please be certain."
+  },
+  "supportDrawer": {
+    "title": "Support",
+    "emailEngineer": "Email Engineer",
+    "intro": {
+      "askAiTitle": "Ask AI",
+      "askAiDescription": "Get instant, helpful answers. Our AI knows the docs, examples, and best practices to guide you fast.",
+      "chatWithAi": "Chat with AI",
+      "docsTitle": "Docs",
+      "docsDescription": "Dive into guides, concepts, and API reference - clear steps and examples to move quickly.",
+      "viewDocumentation": "View documentation",
+      "custom": {
+        "supportTitle": "Support",
+        "supportDescription": "Ask AI & Docs did not unblock you? Get in touch with the support team.",
+        "openSupport": "Open Support",
+        "submitFeedback": "Submit Feedback",
+        "featureRequest": "Feature request",
+        "reportBug": "Report a bug"
+      },
+      "inApp": {
+        "emailSupportEngineerTitle": "Email a Support Engineer",
+        "emailSupportEngineerDescription": "Ask AI & Docs did not unblock you? One of our support engineers will help you get unblocked.",
+        "emailSupportEngineerCta": "Email a Support Engineer"
+      },
+      "community": {
+        "communitySupportTitle": "Community Support",
+        "communitySupportDescription": "Ask AI & Docs did not unblock you? Get help from and share feedback with the community.",
+        "getHelp": "Get Help ↗",
+        "featureRequest": "Feature request ↗",
+        "reportBug": "Report a bug ↗"
+      },
+      "resources": {
+        "title": "Community & Resources",
+        "description": "Join the conversation and connect with the Langfuse community.",
+        "communityHours": "Community Hours ↗",
+        "statusPage": "Status Page ↗"
+      }
+    }
+  },
+  "auto": {
+    "pages_auth_sign_in": {
+      "placeholder_jsdoe_example_com": "jsdoe@example.com"
+    },
+    "pages_auth_sign_up": {
+      "placeholder_jane_doe": "Jane Doe",
+      "placeholder_jsdoe_example_com": "jsdoe@example.com"
+    }
+  }
+}

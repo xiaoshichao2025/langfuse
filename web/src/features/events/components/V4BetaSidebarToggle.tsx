@@ -10,12 +10,11 @@ import { useV4Beta } from "@/src/features/events/hooks/useV4Beta";
 import { V4BetaIntroDialog } from "@/src/features/events/components/V4BetaIntroDialog";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
 import { ZapIcon } from "lucide-react";
-
-const PREVIEW_FAST_DESCRIPTION =
-  "Get a more performant Langfuse experience. Upgrade SDKs to the latest major for real-time data. This is a personal setting.";
+import { useTranslation } from "react-i18next";
 const PREVIEW_FAST_DESCRIPTION_ID = "preview-fast-toggle-description";
 
 export function V4BetaSidebarToggle() {
+  const { t } = useTranslation("common");
   const {
     isBetaEnabled,
     setBetaEnabled,
@@ -25,6 +24,7 @@ export function V4BetaSidebarToggle() {
     isLoading,
   } = useV4Beta();
   const capture = usePostHogClientCapture();
+  const previewFastDescription = t("sidebar.fastPreviewDescription");
 
   const handleToggle = (enabled: boolean) => {
     if (enabled) {
@@ -55,7 +55,7 @@ export function V4BetaSidebarToggle() {
               htmlFor="v4-beta-toggle"
               className="block min-w-0 flex-1 cursor-pointer truncate text-sm font-normal"
             >
-              Fast (Preview)
+              {t("sidebar.fastPreview")}
             </Label>
           </div>
           <Tooltip>
@@ -68,17 +68,17 @@ export function V4BetaSidebarToggle() {
                   onCheckedChange={handleToggle}
                   disabled={isLoading}
                   className="shrink-0"
-                  aria-label="Toggle Preview (fast)"
+                  aria-label={t("sidebar.toggleFastPreview")}
                   aria-describedby={PREVIEW_FAST_DESCRIPTION_ID}
                 />
               </div>
             </TooltipTrigger>
             <TooltipContent side="right" className="max-w-xs text-xs">
-              {PREVIEW_FAST_DESCRIPTION}
+              {previewFastDescription}
             </TooltipContent>
           </Tooltip>
           <span id={PREVIEW_FAST_DESCRIPTION_ID} className="sr-only">
-            {PREVIEW_FAST_DESCRIPTION}
+            {previewFastDescription}
           </span>
         </div>
       </SidebarMenuButton>

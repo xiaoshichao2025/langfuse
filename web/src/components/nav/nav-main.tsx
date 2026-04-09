@@ -12,6 +12,8 @@ import Link from "next/link";
 import { type ReactNode } from "react";
 import { cn } from "@/src/utils/tailwind";
 import { type RouteGroup } from "@/src/components/layouts/routes";
+import { useTranslation } from "react-i18next";
+import { getTranslatedNavigationLabel } from "@/src/i18n/navigationLabels";
 
 export type NavMainItem = {
   title: string;
@@ -30,10 +32,13 @@ export type NavMainItem = {
 };
 
 function NavItemContent({ item }: { item: NavMainItem }) {
+  const { t } = useTranslation("common");
+  const translatedTitle = getTranslatedNavigationLabel(item.title, t);
+
   return (
     <>
       {item.icon && <item.icon />}
-      <span>{item.title}</span>
+      <span>{translatedTitle}</span>
       {item.label &&
         (typeof item.label === "string" ? (
           <span
@@ -59,6 +64,8 @@ export function NavMain({
     ungrouped: NavMainItem[];
   };
 }) {
+  const { t } = useTranslation("common");
+
   return (
     <>
       <SidebarGroup>
@@ -69,7 +76,7 @@ export function NavMain({
                 {item.menuNode || (
                   <SidebarMenuButton
                     asChild
-                    tooltip={item.title}
+                    tooltip={getTranslatedNavigationLabel(item.title, t)}
                     isActive={item.isActive}
                   >
                     <Link
@@ -96,7 +103,7 @@ export function NavMain({
                     {item.menuNode || (
                       <SidebarMenuButton
                         asChild
-                        tooltip={item.title}
+                        tooltip={getTranslatedNavigationLabel(item.title, t)}
                         isActive={item.isActive}
                       >
                         <Link

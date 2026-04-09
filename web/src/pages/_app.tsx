@@ -13,8 +13,10 @@ import { QueryParamProvider } from "use-query-params";
 
 import "@/src/styles/globals.css";
 import { AppLayout } from "@/src/components/layouts/app-layout";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useRouter } from "next/router";
+
+import { syncI18nLanguageFromStorage } from "@/src/i18n/client";
 
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
@@ -110,6 +112,10 @@ const MyApp: AppType<{ session: Session | null }> = ({
   pageProps: { session, ...pageProps },
 }) => {
   const router = useRouter();
+
+  useLayoutEffect(() => {
+    syncI18nLanguageFromStorage();
+  }, []);
 
   useEffect(() => {
     // PostHog (cloud.langfuse.com)
